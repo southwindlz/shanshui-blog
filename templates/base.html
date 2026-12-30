@@ -15,6 +15,10 @@
 {% if page == 'index' %}
 <script src="assets/sky.js" defer></script>
 <script src="assets/particles.js" defer></script>
+{% elif page == 'about' and site.footprints %}
+<link rel="stylesheet" href="assets/footprints.css">
+<script src="assets/contributions.js" defer></script>
+<script src="assets/footprints.js" defer></script>
 {% endif %}
 </head>
 <body class="page-{{page}}">

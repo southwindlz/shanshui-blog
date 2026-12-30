@@ -1,0 +1,162 @@
+@font-face{font-family:ShanSteps;src:url(fonts/footprints.woff2) format('woff2');font-display:swap}
+.page-about .portrait{min-height:0}
+#footprints{
+  --scroll:url(img/cloud-journey.webp);
+  --sheet:#ede5d4;--fiber:#a89670;--margin:24px;--months:29px;
+  width:min(88%,810px);margin:42px auto 0;position:relative;
+  padding-top:29px;isolation:isolate
+}
+html[data-phase=night] #footprints{--sheet:#304349;--fiber:#768a89}
+#footprints::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--rule) 10% 90%,transparent)
+}
+@media(min-width:620px){
+  #footprints::after{
+    content:"";position:absolute;top:6px;right:18%;width:58%;height:105px;z-index:-1;
+    background:var(--scroll) 95% 19% / 170% auto no-repeat;
+    opacity:.34;mask-image:radial-gradient(ellipse 50% 52%,black 6%,transparent 100%);
+    -webkit-mask-image:radial-gradient(ellipse 50% 52%,black 6%,transparent 100%)
+  }
+  html[data-phase=night] #footprints::after{opacity:.18}
+}
+.ink-heading,.ink-foot,.ink-legend,.ink-legend li,.ink-reader,#ink-preview{display:flex;align-items:center}
+.ink-heading,.ink-foot,.ink-reader{justify-content:space-between}
+.ink-heading h2{
+  flex:none;margin-right:20px;position:relative;font:400 clamp(31px,3vw,41px)/1.3 ShanSteps,var(--brush);
+  letter-spacing:.08em
+}
+.ink-heading .seal{right:-.38em;top:.43em}
+.ink-heading .textlink{min-width:0;font:15px Georgia,var(--serif);letter-spacing:.02em;gap:5px}
+.ink-heading .textlink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ink-example{font-size:14px;color:var(--quiet);letter-spacing:.08em}
+.ink-heading .icon{transform:rotate(-42deg)}
+#ink-status{max-width:calc(100% - 102px);text-wrap:balance;color:var(--quiet);font:15px/1.7 var(--serif);letter-spacing:.04em;margin-top:9px;min-height:30px;display:flex;align-items:center}
+#ink-calendar{position:relative;margin-top:18px}
+#ink-preview{
+  position:absolute;right:0;bottom:calc(100% + 11px);min-height:44px;
+  gap:7px;color:var(--red);font:600 15px var(--serif);letter-spacing:.07em
+}
+#ink-preview:hover{text-decoration:underline;text-underline-offset:5px}
+.ink-plot{
+  display:flex;position:relative;padding-left:var(--margin);
+  font:13px/1 var(--serif);color:var(--quiet)
+}
+.ink-band{
+  display:grid;flex:var(--weeks) 1 0;position:relative;
+  grid-template-columns:repeat(var(--weeks),minmax(0,1fr));
+  grid-template-rows:var(--months) repeat(7,auto)
+}
+.ink-month{grid-row:1;justify-self:center;white-space:nowrap;position:relative;top:2px}
+.ink-weekday{position:absolute;align-self:center;left:calc(2px - var(--margin));font-size:12px}
+.ink-band+.ink-band .ink-weekday{display:none}
+[data-ink=spring]{--dye:#bd7787}
+[data-ink=summer]{--dye:#709980}
+[data-ink=autumn]{--dye:#c27a5b}
+[data-ink=winter]{--dye:#7192a2}
+html[data-phase=night] [data-ink=spring]{--dye:#c198a4}
+html[data-phase=night] [data-ink=summer]{--dye:#8bad97}
+html[data-phase=night] [data-ink=autumn]{--dye:#c7987d}
+html[data-phase=night] [data-ink=winter]{--dye:#92aebb}
+
+/* Each column is a week. Seven strips of the same height restore a 3:1 handscroll. */
+.ink-day{
+  position:relative;display:block;width:100%;min-width:0;aspect-ratio:21 / var(--cols);
+  -webkit-appearance:none;appearance:none;
+  background:var(--sheet) url(paper.svg) var(--x) var(--y);
+  background-blend-mode:soft-light;
+  box-shadow:inset 0 0 0 .55px var(--paper);
+  border-radius:1.5px
+}
+html[data-phase=night] .ink-day{background-image:linear-gradient(#30434999,#30434999),url(paper.svg);background-blend-mode:normal,soft-light}
+.ink-day:nth-child(3n){background-color:color-mix(in srgb,var(--sheet) 95%,var(--fiber))}
+.ink-day:nth-child(7n){background-color:color-mix(in srgb,var(--sheet) 88%,var(--paper))}
+.ink-day::before,.ink-sample{
+  background:var(--scroll) var(--x) var(--y) / var(--span) 700% no-repeat
+}
+.ink-day::before{
+  content:"";position:absolute;inset:0;opacity:var(--density,0);pointer-events:none;
+  background-color:color-mix(in srgb,var(--dye) 31%,white);
+  background-blend-mode:multiply
+}
+.ink-day:focus{outline:none;z-index:1}
+.ink-day:focus::after,.ink-day:hover::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  border:1.5px solid var(--ink);box-shadow:inset 0 0 0 1px var(--paper)
+}
+/* The uninterrupted base also covers the undated corners of a partial first or last week. */
+#ink-calendar:is(.is-preview,.is-complete) .ink-plot::before{
+  content:"";position:absolute;inset:var(--months) 0 0 var(--margin);
+  background:var(--scroll) center / 100% 100% no-repeat
+}
+#ink-calendar:is(.is-preview,.is-complete) .ink-day{background:none;box-shadow:none}
+#ink-calendar.is-preview .ink-day::before{background:none;opacity:1}
+#ink-calendar.is-complete:not(.is-preview) .ink-day::before{
+  background:color-mix(in srgb,var(--dye) 6%,transparent)
+}
+.ink-preview-note,.is-preview .ink-legend{display:none}
+.is-preview .ink-preview-note{display:inline-flex;align-items:center;gap:5px;letter-spacing:.06em;color:var(--leaf);font-size:14px}
+.ink-preview-note .icon{transform:rotate(-42deg)}
+.ink-preview-note:hover{color:var(--red)}
+#ink-tooltip,.ink-reader output{display:flex;align-items:center;gap:12px}
+#ink-tooltip{
+  position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-100%);
+  white-space:nowrap;color:var(--text);background:var(--panel);
+  border:1px solid var(--rule);padding:9px 15px 9px 10px;border-radius:5px;box-shadow:0 5px 16px #14282018
+}
+.ink-sample{display:block;width:31px;aspect-ratio:21 / var(--cols);border-radius:1px;flex:none}
+.ink-caption{display:block;letter-spacing:.1em;font:600 16px/1.65 var(--serif);color:var(--ink)}
+.ink-date{display:block;font:14px/1.8 var(--serif);color:var(--quiet)}
+.ink-foot{margin-top:17px;gap:8px 22px;flex-wrap:wrap;color:var(--quiet)}
+.ink-legend{list-style:none;margin:0;padding:0;gap:clamp(13px,2vw,25px)}
+.ink-legend li{gap:6px;font:21px/1.25 var(--brush);color:var(--text)}
+.ink-legend i{
+  background:linear-gradient(90deg,transparent,var(--dye) 90%);width:37px;height:11px;
+  clip-path:polygon(0 40%,57% 21%,43% 16%,82% 3%,95% 8%,100% 21%,97% 44%,99% 69%,92% 85%,57% 87%,66% 98%,17% 84%,37% 77%,3% 65%)
+}
+#ink-range{font:14px Georgia,var(--serif);letter-spacing:.035em}
+.ink-reader{display:none}
+@media(max-width:780px){
+  #footprints{margin-top:31px;padding-top:22px;width:var(--bound);--margin:21px;--months:24px}
+  .ink-plot{display:grid;row-gap:16px;font-size:12px}
+  .ink-band+.ink-band .ink-weekday{display:block}
+  .ink-weekday{font-size:11px}
+  .ink-heading .textlink{font-size:14px}
+  #ink-status{font-size:14px;letter-spacing:0;max-width:calc(100% - 90px)}
+  #ink-calendar{margin-top:14px}
+  #ink-preview{bottom:calc(100% + 7px);font-size:14px;gap:5px}
+  .ink-foot{margin-top:12px}
+  .ink-legend li{font-size:18px;gap:4px}
+  .ink-legend i{width:28px}
+  #ink-range{font-size:13px}
+  .ink-reader{display:flex;border-top:1px solid var(--rule);margin-top:12px;padding-top:12px}
+  .ink-reader button{width:44px;height:48px;color:var(--leaf)}
+  .ink-reader button:disabled{opacity:.3}
+  .ink-reader output{gap:9px}
+  .ink-reader .ink-caption{font-size:14px}
+  .ink-reader .ink-date{font-size:13px}
+  .ink-reader .ink-sample{width:24px}
+  #ink-calendar:is(.is-preview,.is-complete) .ink-plot{display:flex;--margin:0px;--months:0px}
+  #ink-calendar:is(.is-preview,.is-complete) :is(.ink-month,.ink-weekday){display:none}
+}
+@media(min-width:541px) and (max-width:780px){
+  .ink-plot{display:flex}
+  .ink-band+.ink-band .ink-weekday{display:none}
+  .ink-month{font-size:11px}
+}
+@media(max-width:540px){
+  .ink-foot{justify-content:center}
+  .is-preview .ink-foot{justify-content:space-between}
+  .ink-legend{width:100%;justify-content:space-between;padding-inline:5%}
+}
+@media(max-width:360px){
+  .ink-month{font-size:11px}
+  .ink-heading .textlink{font-size:12px;gap:1px}
+  .ink-heading h2{font-size:26px}
+  #ink-status,#ink-preview{font-size:13px}
+  #ink-preview svg{width:18px}
+  .ink-reader output{gap:6px}
+}
+@media(pointer:coarse) and (max-width:780px){
+  #ink-tooltip,.ink-day:hover:not(:focus)::after{display:none}
+}

@@ -4,6 +4,8 @@ from datetime import date, datetime
 from pathlib import Path
 from collections import Counter
 from itertools import groupby
+from random import Random
+import json
 import re
 import shutil
 import tempfile
@@ -17,6 +19,12 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 SITE = yaml.safe_load((ROOT / 'site.yaml').read_text(encoding='utf8'))
+# Existing configurations without either option keep their original About page.
+SITE.setdefault('footprints', 'github_username' in SITE)
+SITE.setdefault('github_username', '')
+if not isinstance(SITE['footprints'], bool) or not isinstance(SITE['github_username'], str):
+    raise ValueError('footprints 请填写 true 或 false，github_username 请用引号包住用户名')
+SITE['github_username'] = SITE['github_username'].strip()
 env = Environment(loader=FileSystemLoader(ROOT / 'templates'), autoescape=select_autoescape(['html']),
                   undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
 md = MarkdownIt('commonmark', {'html': False, 'breaks': True}).enable('table')
@@ -65,17 +73,39 @@ def article(path):
                 minutes=max(1, (len(re.sub(r'\s', '', body)) + 349) // 350))
 
 
+def write_calendar(out):
+    """Only publish the selected calendar. Keep per-account caches outside dist/."""
+    user = SITE['github_username']
+    if user:
+        from tools.contributions import load_calendar
+        refresh = '--refresh' in sys.argv or '--zip' in sys.argv
+        data = load_calendar(user, ROOT / '.cache', refresh=refresh)
+        if data is None:
+            print('暂无该账号的贡献日历，关于页只显示 GitHub 链接。可用 build.py --refresh 重试。', file=sys.stderr)
+    else:
+        # A reproducible offline example, explicitly labelled in the template.
+        rng = Random('shanshui')
+        counts = [rng.choice((0, 0, 0, 1, 2, 3, 4, 6, 9)) for _ in range(365)]
+        data = dict(user='', start='2025-01-01', counts=counts)
+    payload = json.dumps(data, separators=(',', ':'))
+    (out / 'assets/contributions.js').write_text(f'window.githubCalendar={payload};\n', encoding='utf8')
+
+
 def build():
     posts = [p for p in map(article, sorted((ROOT / 'posts').glob('*.md'))) if p]
     posts.sort(key=lambda p: (p['date'], p['url']), reverse=True)
     categories = Counter(p['category'] for p in posts)
     groups = [(year, list(items)) for year, items in groupby(posts, key=lambda x: x['date'].year)]
     missing = [key for key in covers if not (ROOT / 'assets/img' / f'{key}.webp').is_file()]
+    if SITE['footprints'] and not (ROOT / 'assets/img/cloud-journey.webp').is_file():
+        missing.append('cloud-journey')
     if missing:
         raise FileNotFoundError('缺少图片 ' + ', '.join(missing))
     with tempfile.TemporaryDirectory(dir=ROOT, prefix='.build-') as temp:
         out = Path(temp) / 'new'
-        shutil.copytree(ROOT / 'assets', out / 'assets', ignore=shutil.ignore_patterns('.*'))
+        shutil.copytree(ROOT / 'assets', out / 'assets', ignore=shutil.ignore_patterns('.*', 'contributions.js'))
+        if SITE['footprints']:
+            write_calendar(out)
         shutil.copy2(ROOT / 'LICENSE', out / 'LICENSE.txt')
         def page(name, template, title, **kwargs):
             html = env.get_template(template + '.html').render(site=SITE, page=template,

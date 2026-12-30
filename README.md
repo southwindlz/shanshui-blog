@@ -2,7 +2,7 @@
 
 一套以淡彩山水为首页的静态博客框架。用 Markdown 写文章，在自己的电脑上预览，再把生成的网页放到静态服务器上。
 
-A static blog with four seasonal ink-wash landscapes, a local Markdown editor, and client-side search. Built with Python, Jinja and vanilla JavaScript.
+A static blog with seasonal landscapes, a GitHub contribution calendar that reveals an ink-wash painting, a local Markdown editor, and client-side search. Built with Python, Jinja and vanilla JavaScript.
 
 ![春天的首页，桃花飘过湖畔，文章依次排在画卷下方](docs/home.jpg)
 
@@ -61,6 +61,25 @@ py -3 -m venv .venv
 
 </details>
 
+## 耕耘足迹
+
+打开[关于页](http://127.0.0.1:4386/about.html#footprints)，每个日期都对应《云壑行旅图》的一小块。有贡献的日子落墨，其他日子留一格宣纸。将鼠标移到格子上或用手机点按，可以看到局部、四字题签和当天的贡献次数。点「看全卷」可预览[整幅画](assets/img/cloud-journey.webp)，再点「回到足迹」恢复日历。
+
+![贡献画卷示例，悬停在石桥上可见题签「红衣过桥」和当天的贡献次数](docs/footprints.jpg)
+
+默认使用标注为「示例数据」的离线画卷。要换成自己的记录，在 [site.yaml](site.yaml) 中将 `github_username` 填为带引号的 GitHub 用户名，省略 `@` 和网址。想隐藏整个区块，可将 `footprints` 设为 `false`。
+
+```yaml
+footprints: true
+github_username: "your-username"
+```
+
+在已安装依赖的 Python 环境中执行 `python build.py --refresh`，再刷新关于页。构建器读取 GitHub 访客能看到的贡献日历，按 UTC 日期排列，无需令牌。**发布后会公开配置的用户名、主页链接和每日贡献次数。**
+
+- `python build.py --zip` 打包时也会尝试同步。普通构建、写作和预览只读本地数据，访客浏览时不会向 GitHub 请求日历。
+- 公开日历的页面格式可能变化。如果更新失败，构建器会提示原因并沿用同账号的有效缓存。首次同步失败时保留主页链接。缓存位于 `.cache/`，不随源码提交。
+- GitHub 统计区间滚动时，日期在画中的位置也会移动。可在 [ink-titles.txt](templates/ink-titles.txt) 修改题签，每行对应一周中的一天，从周日排到周六，每列对应一周。
+
 ## 换成自己的博客
 
 1. 编辑 [site.yaml](site.yaml)，填写站名、作者、简介和关于页。备案号留空时会隐藏。题字内置部分汉字，其余字符使用系统字体。
@@ -108,6 +127,7 @@ cover: summer
 ```bash
 npm install --no-save --package-lock=false playwright-core
 node tests/site.cjs
+node tests/footprints.cjs
 node tests/sky.cjs
 node tests/particles.cjs
 ```
@@ -116,6 +136,6 @@ node tests/particles.cjs
 
 ## 许可
 
-本仓库的代码、原创示例文章和七张 WebP 配图按 [MIT License](LICENSE) 提供。配图使用生成式图像工具创作，四季长卷沿用同一处山水构图。
+本仓库的代码、原创示例文章、画卷题签和八张 WebP 配图按 [MIT License](LICENSE) 提供。配图使用生成式图像工具创作，首页四季沿用同一处山水构图，贡献日历使用独立画稿《云壑行旅图》。
 
 题字使用 [Zhi Mang Xing](https://github.com/googlefonts/zhimangxing) 的 WOFF2 子集，单独遵循 [SIL Open Font License 1.1](assets/fonts/OFL.txt)。构建时会将两份许可一并放进站点。

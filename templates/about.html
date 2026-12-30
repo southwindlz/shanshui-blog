@@ -1,8 +1,53 @@
 {% extends "base.html" %}
+{% macro detail() %}
+  <span class="ink-sample" aria-hidden="true"></span>
+  <span><strong class="ink-caption"></strong><span class="ink-date"></span></span>
+{% endmacro %}
 {% block main %}
 <section class="narrow portrait">
 <div class="page-heading"><h1>关于</h1><p>{{site.title}} · {{site.author}}</p></div>
 <div class="prose">{% for p in site.about %}<p>{{p}}</p>{% endfor %}</div>
 <a class="textlink" href="gallery.html">去看四季 {{icon('arrow',18)}}</a>
 </section>
+{% if site.footprints %}
+<section id="footprints" data-user="{{ site.github_username }}" aria-labelledby="footprints-title">
+  <div class="ink-heading">
+    <h2 id="footprints-title">耕耘足迹{{seal()}}</h2>
+    {% if site.github_username %}
+    <a class="textlink" href="https://github.com/{{ site.github_username }}" rel="noopener noreferrer" target="_blank" aria-label="前往 GitHub 查看 {{ site.github_username }} 的公开贡献">
+      <span>GitHub · {{ site.github_username }}</span>{{icon('arrow',17)}}
+    </a>
+    {% else %}
+    <span class="ink-example">示例数据</span>
+    {% endif %}
+  </div>
+  <p id="ink-status" role="status">{% if site.github_username %}公开贡献暂未同步，可在 GitHub 主页查看。{% else %}启用 JavaScript 查看 GitHub 贡献画卷示例。{% endif %}</p>
+  <div id="ink-calendar" hidden>
+    <template id="ink-titles">{% include 'ink-titles.txt' %}</template>
+    <div id="ink-days" class="ink-plot" role="group" aria-label="云壑行旅图，每天一格，方向键切换日期">
+      <span id="ink-tooltip" aria-hidden="true" hidden>{{detail()}}</span>
+    </div>
+    <button type="button" id="ink-preview" aria-pressed="false" aria-controls="ink-days">
+      <svg width="22" height="18" viewBox="0 0 24 18" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 1h3v16H2zM19 1h3v16h-3zM5 3h14M5 15h14M5 12l5-5 3 3 2-2 4 4"/>
+      </svg>
+      <span>看全卷</span>
+    </button>
+    <div class="ink-foot">
+      <ul class="ink-legend" aria-label="空白日留纸，按季节落墨，墨色越浓，贡献越多">
+      {% for key,char,name in seasons %}
+        <li data-ink="{{key}}">{{char}}<i aria-hidden="true"></i></li>
+      {% endfor %}
+      </ul>
+      <a class="ink-preview-note" href="assets/img/cloud-journey.webp" aria-label="在新标签页放大《云壑行旅图》" target="_blank" rel="noopener noreferrer">放大原画 {{icon('arrow',16)}}</a>
+      <span id="ink-range"></span>
+    </div>
+    <div class="ink-reader">
+      <button type="button" aria-label="前一天">{{icon('arrow',18,'reverse')}}</button>
+      <output aria-live="polite">{{detail()}}</output>
+      <button type="button" aria-label="后一天">{{icon('arrow',18)}}</button>
+    </div>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

@@ -3,6 +3,10 @@ author: 山客
 description: 四季在窗外，文章在山间。
 # 如需展示备案号，在这里填写。留空则隐藏。
 icp: ""
+# 「关于」页展示贡献画卷。关闭时填写 false。
+footprints: true
+# 留空显示标注的示例数据。填入 GitHub 用户名后，运行 python build.py --refresh。
+github_username: ""
 about:
   - 你好，欢迎来山间坐坐。
   - 我把这里当作一本随身的手记。偶尔写几行代码，也记下散步时经过的桥、听到的雨声和一盏晚归的灯。
