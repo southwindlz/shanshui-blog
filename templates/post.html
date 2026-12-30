@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="narrow reading">
+  <a class="textlink return" href="index.html#reading">{{icon('arrow',18,'reverse')}} 返回文章列表</a>
+  <div class="page-heading">
+    <h1>{{item.title}}</h1>
+    <div class="byline"><span class="kind">{{item.category}}</span><i></i><time datetime="{{item.date}}">{{item.date.strftime('%Y.%m.%d')}}</time><i></i>{{icon('time',15)}}约 {{item.minutes}} 分钟</div>
+  </div>
+  <div class="article-img painting" data-paint="{{item.cover}}">
+    <img src="assets/img/{{item.cover}}.webp" alt="{{covers[item.cover]}}">
+    {% if item.cover in ['spring','summer','autumn','winter'] %}<i class="shutter" aria-hidden="true"></i>{% endif %}
+  </div>
+  <div class="prose">{{item.html}}</div>
+  <nav class="adjacent" aria-label="相邻文章">
+   {% if newer %}<a href="{{newer.url}}"><small>较新一篇</small>{{newer.title}}</a>{% endif %}
+   {% if older %}<a href="{{older.url}}"><small>较早一篇</small>{{older.title}}</a>{% endif %}
+  </nav>
+</article>
+{% endblock %}

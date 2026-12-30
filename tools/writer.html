@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="writer-token" content="@@TOKEN@@">
+<title>本地写作 · 山水博客</title>
+<style nonce="@@NONCE@@">
+:root {
+  --ink:#253731; --green:#355b50; --faint:#62746d; --line:#d5dcd4; --rust:#a44431;
+  --song:"Songti SC","Noto Serif CJK SC",STSong,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(115deg,#eef1e9,#faf8f1 55%,#eeefe6);color:var(--ink);
+  min-height:100vh;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}
+header{background:#fcfbf6ef;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2;backdrop-filter:blur(14px)}
+.wrap,main{width:min(1300px,93vw);margin:auto}
+.wrap,.actions,.brand,.row,.tool,.switch{display:flex;align-items:center;gap:16px}
+.wrap{min-height:74px;justify-content:space-between}
+.brand{font:700 21px var(--song);letter-spacing:2px;gap:10px;white-space:nowrap}
+.brand i{display:grid;place-items:center;width:30px;height:33px;border-radius:4px;background:var(--rust);color:#fff;
+  font:600 21px var(--song);letter-spacing:0;transform:rotate(-3deg)}
+.brand small{font:14px sans-serif;color:var(--faint);border-left:1px solid var(--line);letter-spacing:1px;padding-left:13px}
+a{color:var(--green);text-underline-offset:4px;text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;padding:9px 20px;border-radius:5px;border:none;color:white;background:var(--green)}
+button:hover{filter:brightness(1.12)}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,a:focus-visible{outline:3px solid #bc8751;outline-offset:3px}
+.note{padding:14px 0;color:var(--faint);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.note.alert{color:var(--rust);font-weight:600}
+.desk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,58px);padding-bottom:38px}
+form,.paper{min-width:0}
+.row{align-items:stretch}
+.row label{flex:1;min-width:0}
+label,.tool,legend{display:block;font-size:14px;font-weight:500;letter-spacing:.06em}
+label{margin-bottom:16px}
+input,textarea{display:block;width:100%;margin-top:6px;padding:9px 13px;background:#fffef9ab;
+  font-size:16px;border:1px solid #cdd5cd;border-radius:5px;line-height:1.6;font-weight:400;outline:none}
+input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 2px #40665813;background:#fffefa}
+input::placeholder,textarea::placeholder{color:#77847e}
+input[type=date]{min-height:46px}
+#title{font:600 24px/1.5 var(--song)}
+textarea{resize:vertical;min-height:74px}
+#body{min-height:240px;line-height:1.95;font-family:var(--song);padding:14px 17px}
+fieldset{border:none;padding:0;margin:1px 0 17px;min-width:0}
+legend{padding:0;margin-bottom:8px}
+.covers{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.covers label{margin:0;position:relative;cursor:pointer}
+.covers input{position:absolute;width:1px;height:1px;opacity:0}
+.covers span{display:block;color:var(--faint);text-align:center;border-radius:4px;font:14px/1.8 var(--song)}
+.covers img{display:block;width:100%;height:50px;object-fit:cover;object-position:75% center;
+  margin-bottom:4px;border-radius:4px}
+.covers input:checked+span{color:var(--rust);font-weight:bold}
+.covers input:checked+span img{outline:2px solid var(--rust);outline-offset:2px}
+.covers input:focus-visible+span{outline:2px solid var(--green);outline-offset:4px}
+.tool{display:flex;justify-content:space-between}
+.tool label{margin:0}
+.tool small,#draft{font:13px sans-serif;color:var(--faint)}
+#draft{display:block;margin:8px 0;line-height:1.8}
+details{font-size:14px;color:var(--faint)}
+summary{cursor:pointer}
+.paper{background:#fffef9;border:1px solid #e0e2da;border-radius:7px;overflow:auto;
+  box-shadow:0 9px 30px #27383008;position:sticky;top:92px;align-self:start;max-height:calc(100vh - 118px);min-height:65vh}
+.picture{position:relative}
+#art{display:block;width:100%;height:clamp(152px,15vw,236px);object-fit:cover;
+  mask-image:linear-gradient(#000 79%,transparent)}
+.picture span{position:absolute;left:16px;top:14px;background:#fffef9dc;color:var(--green);font-size:12px;
+  padding:4px 11px;border-radius:4px;letter-spacing:2px}
+.copy{padding:clamp(20px,3vw,46px);padding-top:16px;font-family:var(--song);overflow-wrap:anywhere}
+#meta{font:13px/1.8 sans-serif;color:var(--faint);letter-spacing:1px}
+#heading{font-size:clamp(24px,2.2vw,34px);line-height:1.5;margin:9px 0 14px}
+#abstract{font-size:15px;color:var(--faint);line-height:1.8;border-left:2px solid #ae5746;margin:0 0 24px;padding-left:14px}
+#preview{font-size:17px;line-height:2}
+#preview h1,#preview h2,#preview h3{line-height:1.6;font-size:1.22em;margin:1.5em 0 .5em}
+blockquote{color:var(--green);border-left:2px solid #a1b6a4;padding-left:1em;margin:1em 0}
+pre{padding:1em;background:#f2f3ec;overflow:auto;font:14px/1.65 monospace}
+table{border-collapse:collapse;max-width:100%;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:.3em .65em}
+.switch{display:none}
+@media(max-width:840px){
+  .wrap,main{width:min(91vw,675px)}
+  .switch{display:flex;gap:0;margin:0 auto 13px;width:100%;border-bottom:1px solid var(--line)}
+  .switch button{width:50%;background:none;color:var(--faint);border-radius:0}
+  .switch [aria-pressed=true]{border-bottom:2px solid var(--rust);color:var(--rust)}
+  .desk{display:block}.desk:not(.reading) .paper,.reading form{display:none}
+  .paper{max-height:none;position:static}
+  .covers{gap:7px}
+  .covers img{height:40px}
+}
+@media(max-width:560px){
+  .brand small{display:none}
+  .brand{font-size:17px;gap:6px;letter-spacing:1px}
+  .brand i{width:23px;height:26px;font-size:17px}
+  .wrap{min-height:60px;gap:5px}
+  .actions{font-size:13px;gap:10px}
+  button{padding:10px 11px}
+  .covers span{font-size:12px;letter-spacing:0}
+  .row{gap:10px}.row label:first-child{flex:1.2}
+  .row input{padding-inline:7px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><i aria-hidden="true">山</i>山水博客<small>本地写作</small></div>
+    <div class="actions">
+      <a href="@@READER_URL@@" target="_blank" rel="noopener">浏览博客 ↗</a>
+      <button type="submit" form="post" id="save">保存到本地</button>
+      <button type="button" id="next" hidden>再写一篇</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="note" role="status" id="status">保存会更新本地博客，文章仅在这台电脑上可见。</div>
+  <div class="switch">
+    <button type="button" aria-pressed="true" id="edit">撰写</button>
+    <button type="button" aria-pressed="false" id="read">预览</button>
+  </div>
+  <div class="desk" id="desk">
+    <form id="post" novalidate>
+      <label>文章标题<input id="title" name="title" placeholder="给这篇文章取个名字" required maxlength="90" autocomplete="off"></label>
+      <div class="row">
+        <label>日期<input id="date" type="date" name="date" required></label>
+        <label>分类<input name="category" value="生活随笔" list="options" maxlength="18" required>
+          <datalist id="options"><option>生活随笔</option><option>山水游记</option><option>读书札记</option><option>技术手记</option></datalist>
+        </label>
+      </div>
+      <fieldset><legend>选择封面</legend><div class="covers" id="covers"></div></fieldset>
+      <label>摘要<textarea name="summary" rows="2" required maxlength="180" placeholder="写一两句，显示在首页的文章列表里。"></textarea></label>
+      <div class="tool"><label for="body">正文</label><small id="count"></small></div>
+      <textarea id="body" name="body" rows="9" maxlength="100000" required placeholder="从这里落笔，支持纯文字和 Markdown。"></textarea>
+      <small id="draft" role="status"></small>
+      <details><summary>常用 Markdown 写法</summary>
+        <p>用空行分段。输入「## 小标题」可添加标题，用「**重点**」加粗。以「- 」开头写列表，以「&gt; 」开头写引文。预览时不会打开外部链接或加载外部图片。</p>
+      </details>
+    </form>
+    <article class="paper" aria-label="文章预览">
+      <div class="picture"><img id="art" alt=""><span>阅读预览</span></div>
+      <div class="copy">
+        <div id="meta"></div>
+        <h1 id="heading"></h1>
+        <p id="abstract"></p>
+        <div id="preview"></div>
+      </div>
+    </article>
+  </div>
+</main>
+<script nonce="@@NONCE@@">
+const el = id => document.getElementById(id);
+const form = el('post'), cacheKey = 'shanshui.writer.draft.v1';
+const token = document.querySelector('meta[name=writer-token]').content;
+const titles = {spring:'春山',summer:'夏雨',autumn:'秋色',winter:'冬雪',pine:'松林',tea:'茶窗',maple:'枫林'};
+for (const [key,title] of Object.entries(titles)) {
+  const label = document.createElement('label');
+  label.innerHTML = '<input type="radio" name="cover" value="'+key+'"><span><img src="/assets/img/'+key+'.webp" alt="">'+title+'</span>';
+  el('covers').append(label);
+}
+function start() {
+  const now = new Date();
+  el('date').value = new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  form.elements.cover.value = ['winter','spring','summer','autumn'][Math.floor(((now.getMonth()+1)%12)/3)];
+}
+function view(reading) {
+  el('desk').classList.toggle('reading', reading);
+  el('edit').setAttribute('aria-pressed', !reading);
+  el('read').setAttribute('aria-pressed', reading);
+}
+el('edit').onclick = () => view(false);
+el('read').onclick = () => view(true);
+const values = () => Object.fromEntries(new FormData(form));
+let timer, revision = 0, pending = false, volatile = false;
+async function send(route, data) {
+  const response = await fetch(route, {method:'POST', headers:{
+    'Content-Type':'application/json', 'X-Writer-Token':token
+  },body:JSON.stringify(data)});
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || '请刷新页面以重新连接本地编辑器。');
+  return result;
+}
+function update() {
+  const {title, category, date, summary, cover, body} = values();
+  el('meta').textContent = [date.replaceAll('-','.'), category].filter(Boolean).join('   ·   ');
+  el('heading').textContent = title.trim() || '文章标题';
+  el('abstract').textContent = summary;
+  el('abstract').hidden = !summary.trim();
+  const src = '/assets/img/'+cover+'.webp';
+  if (el('art').getAttribute('src') !== src) el('art').src = src;
+  el('count').textContent = body.replace(/\s/g,'').length+' 字';
+  const v = ++revision;
+  clearTimeout(timer);
+  if (!body.trim()) {
+    el('preview').textContent = '写下正文，就能在这里预览排版。';
+    return;
+  }
+  timer = setTimeout(async () => {
+    try {
+      const result = await send('/preview', {body});
+      if (v === revision) el('preview').innerHTML = result.html;
+    } catch {
+      if (v === revision) el('preview').textContent = body;
+    }
+  }, 240);
+}
+start();
+try {
+  const saved = JSON.parse(localStorage.getItem(cacheKey));
+  if (saved) {
+    for (const field of ['title','category','summary','date','cover','body']) {
+      if (typeof saved[field] === 'string' && (field !== 'cover' || Object.hasOwn(titles,saved[field]))) {
+        form.elements[field].value = saved[field];
+      }
+    }
+    el('draft').textContent = '已恢复本浏览器上次暂存的草稿。';
+  }
+} catch {}
+update();
+form.addEventListener('input', () => {
+  try {
+    localStorage.setItem(cacheKey, JSON.stringify(values()));
+    volatile = false;
+    el('draft').textContent = '草稿已暂存在本浏览器。';
+  } catch {
+    volatile = true;
+    el('draft').textContent = '浏览器无法暂存草稿，请先保存或复制正文再离开。';
+  }
+  update();
+});
+window.addEventListener('beforeunload', e => {
+  if (pending || volatile) { e.preventDefault(); e.returnValue = ''; }
+});
+function tell(message, error=false) {
+  el('status').textContent = message;
+  el('status').classList.toggle('alert', error);
+  window.scrollTo(0,0);
+}
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (pending || el('save').hidden) return;
+  if (!form.checkValidity()) {view(false); form.reportValidity(); return;}
+  const data = values();
+  if (Object.values(data).some(t => !t.trim())) {tell('请补全文章内容，不能只填空格。', true); return;}
+  el('save').disabled = form.inert = pending = true;
+  tell('正在生成本地博客…');
+  try {
+    const result = await send('/save', data);
+    volatile = false;
+    try {if (localStorage.getItem(cacheKey) === JSON.stringify(data)) localStorage.removeItem(cacheKey);} catch {}
+    el('save').hidden = true;
+    el('next').hidden = false;
+    el('draft').textContent = '已保存到本地。';
+    view(true);
+    const path = 'posts/'+result.file;
+    tell(result.built ? '已更新本地博客。打开「浏览博客」查看新文章。源文件保存在 '+path
+                      : '原文已保存到 '+path+'，生成博客失败。请检查终端提示并重新运行 build.py，无需重复保存。', !result.built);
+  } catch (err) {
+    form.inert = false;
+    tell(err instanceof TypeError ? '无法确认写入结果，请先检查 posts 目录，草稿仍在本页。' : err.message, true);
+  } finally {
+    pending = el('save').disabled = false;
+  }
+});
+el('next').onclick = () => {
+  form.reset(); form.inert = false; start(); update(); view(false);
+  el('save').hidden = false; el('next').hidden = true; el('draft').textContent = '';
+  tell('将新增一篇本地文章，上一篇的内容会保留。');
+  el('title').focus();
+};
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+    e.preventDefault();
+    if (!pending && !el('save').hidden) form.requestSubmit();
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="wrap collection">
+  <div class="page-heading"><h1>画廊</h1><p>同一片山水，四时各有颜色。</p></div>
+  <div class="gallery">
+  {% for key,char,name in seasons %}
+    <figure>
+      <button class="art" data-art="{{key}}" aria-label="放大查看{{name}}"><span class="painting" data-paint="{{key}}"><img src="assets/img/{{key}}.webp" width="1086" height="362" alt="{{name}}"><i class="shutter" aria-hidden="true"></i></span></button>
+      <figcaption><h2><b>{{char}}</b> {{name}}</h2><button class="textlink" data-set="{{key}}">设为首页背景 {{icon('arrow',17)}}</button></figcaption>
+    </figure>
+  {% endfor %}
+  </div>
+</section>
+<dialog id="viewer" aria-label="查看画作">
+  <div class="modal-head"><h2></h2><button class="square" data-close aria-label="关闭大图">{{icon('close',23)}}</button></div>
+  <div id="big-frame" class="painting"><img alt="" id="big-art"><i class="shutter" aria-hidden="true"></i></div>
+  <div class="viewer-actions"><button class="textlink" data-step="-1">{{icon('arrow',19,'reverse')}} 上一幅</button><button class="textlink" data-step="1">下一幅 {{icon('arrow',19)}}</button></div>
+</dialog>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="narrow">
+  <div class="page-heading"><h1>归档</h1><p>共 {{posts|length}} 篇文章</p></div>
+  {% for yr,items in groups %}
+  <div class="year">
+    <h2>{{yr}}</h2>
+    {% for p in items %}<a href="{{p.url}}" class="archive-item"><time datetime="{{p.date}}">{{p.date.strftime('%m.%d')}}</time><strong>{{p.title}}</strong><span>{{p.category}}</span>{{icon('arrow',17)}}</a>{% endfor %}
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

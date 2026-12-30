@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="journal wrap">
+  <div class="section-head">
+    <h2>{{sprig()}}最新文章</h2>
+    <div class="filters" role="group" aria-label="按分类筛选">
+      <button data-filter="" aria-pressed="true">全部</button>
+      {% for label in categories %}<button data-filter="{{label}}" aria-pressed="false">{{label}}</button>{% endfor %}
+    </div>
+  </div>
+  <div class="posts">
+    {% for p in posts %}<article class="post-card" data-category="{{ p.category }}">
+      <a href="{{p.url}}">
+        <div class="cover">
+          {% set panorama = p.cover in ['spring','summer','autumn','winter'] %}
+          {% if panorama %}<span class="painting" data-paint="{{p.cover}}">{% endif %}
+          <img src="assets/img/{{p.cover}}.webp" alt="{{covers[p.cover]}}" width="640" height="360" {% if loop.index>3 %}loading="lazy"{% endif %}>
+          {% if panorama %}<i class="shutter" aria-hidden="true"></i></span>{% endif %}
+        </div>
+        <div class="byline"><span class="kind">{{p.category}}</span><i></i><time datetime="{{p.date}}">{{p.date.strftime('%Y.%m.%d')}}</time></div>
+        <h3>{{p.title}}</h3>
+        <p>{{p.summary}}</p>
+      </a>
+    </article>{% else %}<p class="empty">第一篇文章还在酝酿中。</p>{% endfor %}
+  </div>
+  <p class="screen-reader" id="filtered" role="status"></p>
+  {% if posts %}<div class="more"><a class="textlink" href="archive.html">全部归档 {{icon('arrow',18)}}</a></div>{% endif %}
+</section>
+{% endblock %}

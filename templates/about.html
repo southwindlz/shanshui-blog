@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="narrow portrait">
+<div class="page-heading"><h1>关于</h1><p>{{site.title}} · {{site.author}}</p></div>
+<div class="prose">{% for p in site.about %}<p>{{p}}</p>{% endfor %}</div>
+<a class="textlink" href="gallery.html">去看四季 {{icon('arrow',18)}}</a>
+</section>
+{% endblock %}
